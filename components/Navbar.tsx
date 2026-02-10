@@ -7,26 +7,40 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ isModern, toggleTheme }) => {
     return (
-        <nav className={`fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center transition-all duration-500 no-print ${isModern ? 'glass-modern' : 'glass-classic'}`}>
-            <div className="flex items-center gap-3">
-                <div className="bg-blue-600 p-2.5 rounded-2xl shadow-xl shadow-blue-500/30">
-                    <i className="fas fa-microchip text-white text-lg"></i>
+        <nav className={`fixed top-0 w-full z-50 px-6 py-4 transition-all duration-500 no-print`}>
+            <div className={`max-w-7xl mx-auto flex justify-between items-center p-3 rounded-2xl border backdrop-blur-md transition-all ${
+                isModern 
+                ? 'bg-slate-900/60 border-white/10 text-white' 
+                : 'bg-white/70 border-white/50 text-slate-900 shadow-sm'
+            }`}>
+                <div className="flex items-center gap-3">
+                    <div className="bg-gradient-to-tr from-blue-600 to-indigo-600 p-2 rounded-xl shadow-lg shadow-blue-500/20">
+                        <i className="fas fa-layer-group text-white text-sm"></i>
+                    </div>
+                    <span className="font-bold text-lg tracking-tight">
+                        HBC <span className="font-light opacity-70">Architect</span>
+                    </span>
                 </div>
-                <span className={`font-extrabold text-2xl tracking-tighter ${isModern ? 'text-white' : 'text-slate-900'}`}>
-                    {isModern ? 'project.io' : 'HBC Architect'}
-                </span>
-            </div>
-            
-            <div className="flex items-center gap-3">
-                <button 
-                    onClick={toggleTheme} 
-                    className={`px-4 py-2 rounded-2xl border text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 transition-colors ${isModern ? 'bg-blue-600/10 border-blue-500/10 text-white hover:bg-blue-600/20' : 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200'}`}
-                >
-                    <i className="fas fa-palette"></i>
-                    <span>{isModern ? 'Classic Mode' : 'Modern Mode'}</span>
-                </button>
-                <div className="bg-blue-600 px-4 py-1.5 rounded-full text-white text-[10px] font-bold shadow-lg shadow-blue-500/30 hidden sm:block">
-                    AI POWERED
+                
+                <div className="flex items-center gap-3">
+                    <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                        </span>
+                        <span className="text-[9px] font-bold text-blue-500 uppercase tracking-wider">Gemini Live</span>
+                    </div>
+
+                    <button 
+                        onClick={toggleTheme} 
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
+                            isModern 
+                            ? 'bg-white/5 hover:bg-white/10 text-slate-300' 
+                            : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                        }`}
+                    >
+                        <i className={`fas ${isModern ? 'fa-sun' : 'fa-moon'}`}></i>
+                    </button>
                 </div>
             </div>
         </nav>
